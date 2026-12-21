@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { navLinks, site } from "@/lib/site";
+import { GlypheInstagram } from "./illustrations";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -32,6 +33,20 @@ export function Header() {
         </nav>
 
         <div className="entete__actions">
+          {/* Instagram, toujours visible hors du menu : un rond corail, comme les points du logo. */}
+          <a
+            href={site.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="entete__insta"
+          >
+            <span className="entete__insta-rond">
+              <GlypheInstagram />
+            </span>
+            <span className="entete__insta-texte">
+              Instagram : @{site.instagramHandle}
+            </span>
+          </a>
           <Link href="/#rendez-vous" className="bouton bouton--corail entete__rdv" onClick={close}>
             Prendre rendez-vous
           </Link>
