@@ -58,7 +58,7 @@ export function Ressources() {
                   Acheter l&apos;ebook
                 </Bouton>
               </div>
-              <p className="ouvrage__mention">Paiement et téléchargement sur systeme.io.</p>
+              <p className="ouvrage__mention">Paiement et téléchargement sur Linktree.</p>
             </div>
           </article>
 

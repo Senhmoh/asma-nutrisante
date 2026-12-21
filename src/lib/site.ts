@@ -15,8 +15,10 @@ export const site = {
 
   /** Compte Cal.com : les agendas sont à l'adresse cal.com/<calUsername>/<slug>. */
   calUsername: "asmanutrisante",
-  ebookCheckoutUrl: "[SYSTEMEIO_CHECKOUT_URL]",
-  guideUrl: "[SYSTEMEIO_GUIDE_URL]",
+  /** Achat de l'ebook : produit numérique sur la page Linktree d'Asma. */
+  ebookCheckoutUrl: "https://tr.ee/K2hZJrWtTC",
+  /** Inscription au guide gratuit, sur systeme.io. */
+  guideUrl: "https://asmanutrisante.systeme.io/acides-gras?utm_id=97760_v0_s00_e0_tv3",
   googleProfileUrl: "https://maps.app.goo.gl/cMmD46BBUi3Qc6hF6",
 
   /** Les deux cabinets, tels qu'indiqués dans les agendas Cal.com. */

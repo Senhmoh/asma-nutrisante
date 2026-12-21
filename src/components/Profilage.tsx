@@ -1,21 +1,25 @@
+import Image from "next/image";
 import { Apparition } from "./commun";
 
 /* Trois assiettes volontairement différentes, pour dire qu'il y a trois profils. */
 const assiettes = [
   {
     nom: "Ton assiette",
-    contenu:
-      "conic-gradient(#2c6850 0 42%, #d0aa4c 42% 64%, #e0857d 64% 86%, #9a415e 86% 100%)",
+    profil: "Plus de protéines",
+    src: "/images/assiette-proteines.webp",
+    alt: "Assiette de poulet rôti avec carottes, brocoli et chou-fleur",
   },
   {
     nom: "Celle de ta sœur",
-    contenu:
-      "conic-gradient(#e0857d 0 30%, #2c6850 30% 55%, #9a415e 55% 80%, #d0aa4c 80% 100%)",
+    profil: "Plus de légumes",
+    src: "/images/assiette-legumes.webp",
+    alt: "Assiette de crudités : épinards, coriandre, concombre, oignon et tomates cerises",
   },
   {
     nom: "Celle de ton voisin",
-    contenu:
-      "conic-gradient(#d0aa4c 0 36%, #9a415e 36% 52%, #2c6850 52% 88%, #e0857d 88% 100%)",
+    profil: "Plus de glucides",
+    src: "/images/assiette-glucides.webp",
+    alt: "Assiette de riz blanc et de dal de lentilles",
   },
 ];
 
@@ -62,11 +66,18 @@ export function Profilage() {
                 <div className="assiette">
                   <div
                     className="assiette__contenu"
-                    aria-hidden="true"
-                    style={{ background: assiette.contenu, transitionDelay: `${index * 90}ms` }}
-                  />
+                    style={{ transitionDelay: `${index * 90}ms` }}
+                  >
+                    <Image
+                      src={assiette.src}
+                      alt={assiette.alt}
+                      fill
+                      sizes="(min-width: 1024px) 224px, 30vw"
+                    />
+                  </div>
                 </div>
                 <p className="titre">{assiette.nom}</p>
+                <p className="assiette__profil">{assiette.profil}</p>
               </li>
             ))}
           </ul>

@@ -102,14 +102,21 @@ export default function MentionsLegales() {
             est envoyé dans l&apos;email de confirmation.
           </p>
 
-          <h3>Ebook et guide gratuit avec systeme.io</h3>
+          <h3>Guide gratuit avec systeme.io</h3>
           <p>
-            L&apos;achat de l&apos;ebook et l&apos;inscription pour recevoir le
-            guide gratuit se font sur systeme.io. Les données saisies (adresse
-            email, et données de paiement pour l&apos;ebook) sont traitées par
-            systeme.io pour livrer les documents et, si tu l&apos;as accepté,
-            t&apos;envoyer des emails. Tu peux te désinscrire à tout moment via
-            le lien présent dans chaque email.
+            L&apos;inscription pour recevoir le guide gratuit se fait sur
+            systeme.io. Ton adresse email est traitée par systeme.io pour
+            t&apos;envoyer le guide et, si tu l&apos;as accepté, d&apos;autres
+            emails. Tu peux te désinscrire à tout moment via le lien présent
+            dans chaque email.
+          </p>
+
+          <h3>Achat de l&apos;ebook avec Linktree</h3>
+          <p>
+            L&apos;achat et le téléchargement de l&apos;ebook se font sur
+            Linktree. Les données saisies (adresse email et données de
+            paiement) sont traitées par Linktree et son prestataire de paiement
+            pour encaisser la commande et te livrer l&apos;ebook.
           </p>
 
           <h3>Tes droits</h3>
@@ -124,7 +131,7 @@ export default function MentionsLegales() {
           </p>
           <p className="note">
             À compléter avec [DUREE_DE_CONSERVATION_DES_DONNEES] et
-            [LIENS_VERS_LES_POLITIQUES_DE_CONFIDENTIALITE_CAL_COM_ET_SYSTEME_IO].
+            [LIENS_VERS_LES_POLITIQUES_DE_CONFIDENTIALITE_CAL_COM_SYSTEME_IO_ET_LINKTREE].
           </p>
         </section>
 

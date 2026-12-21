@@ -747,29 +747,39 @@ a:hover > .fleche,
 .assiette {
   width: min(100%, 14rem);
   margin-inline: auto;
-  padding: 15%;
   border-radius: 50%;
   background: var(--blanc);
-  box-shadow:
-    inset 0 0 0 0.55rem var(--blanc),
-    inset 0 0 0 calc(0.55rem + 1px) rgb(68 32 61 / 0.14),
-    0 1.5rem 2.5rem -1.75rem rgb(68 32 61 / 0.55);
+  box-shadow: 0 1.5rem 2.5rem -1.75rem rgb(68 32 61 / 0.55);
 }
 
+/* Photo de l'assiette, découpée en rond sur le bord de l'assiette. */
 .assiette__contenu {
+  position: relative;
   aspect-ratio: 1;
+  overflow: hidden;
   border-radius: 50%;
   transition: rotate 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.assiette__contenu img {
+  object-fit: cover;
 }
 
 .assiettes:hover .assiette__contenu {
   rotate: 120deg;
 }
 
-.assiettes p {
+.assiettes .titre {
   margin-top: 1.1rem;
   font-size: clamp(1rem, 2.2vw, 1.45rem);
   line-height: 1.15;
+}
+
+.assiette__profil {
+  margin-top: 0.3rem;
+  font-size: clamp(0.8rem, 1.6vw, 0.95rem);
+  line-height: 1.3;
+  color: rgb(68 32 61 / 0.72);
 }
 
 .principes {

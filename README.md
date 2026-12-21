@@ -50,8 +50,6 @@ quelles et les liens correspondants restent inactifs.
 
 | Emplacement | Rôle |
 |---|---|
-| `[SYSTEMEIO_CHECKOUT_URL]` | Bouton d'achat de l'ebook |
-| `[SYSTEMEIO_GUIDE_URL]` | Bouton du guide gratuit |
 | `legal.*` | Mentions légales (nom, adresse, BCE, hébergeur) |
 | `portraitSrc` | Photo d'Asma, par exemple `/images/asma.webp` |
 
