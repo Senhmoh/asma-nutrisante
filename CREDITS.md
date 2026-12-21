@@ -19,7 +19,13 @@ Unsplash avant de les afficher publiquement.
 | `huile-olive.webp` | Couverture du guide gratuit | Roberta Sorge | `images.unsplash.com/photo-1474979266404-7eaacbcd87c5` |
 | `legumes-verts.webp` | Section profilage alimentaire | Dose Juice | `images.unsplash.com/photo-1543362906-acfc16c67564` |
 | `bocal-lentilles.webp` | Section Instagram | Mariana Medvedeva | `images.unsplash.com/photo-1505576399279-565b52d4ac71` |
-| `assiette-bleue.webp`, `partage.jpg` | Section Instagram, image de partage | Brooke Lark | `images.unsplash.com/photo-1490645935967-10de6ba17061` |
+| `assiette-bleue.webp`, `partage.jpg` | Section Instagram, image de partage |
+
+### À vérifier avant la mise en ligne
+
+| Fichier (`public/images/`) | Utilisation | Provenance | Licence |
+|---|---|---|---|
+| `lait-cru.webp` | Section Instagram, vignette « Le lait cru » | Téléchargée depuis `gourmandisesansfrontieres.fr/wp-content/uploads/2023/10/lait-cru-bienfaits-scaled.jpg` | Inconnue : retrouver l'auteur et la licence, ou remplacer l'image | Brooke Lark | `images.unsplash.com/photo-1490645935967-10de6ba17061` |
 
 ## Icônes et illustrations
 

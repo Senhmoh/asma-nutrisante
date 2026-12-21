@@ -1,4 +1,4 @@
-import { isPlaceholder, site } from "@/lib/site";
+import { isPlaceholder, prestations, site } from "@/lib/site";
 import { Apparition } from "./commun";
 
 const faq = [
@@ -10,7 +10,12 @@ const faq = [
   {
     question: "Quelle différence entre le cabinet et la consultation en ligne ?",
     reponse:
-      "Aucune sur le fond. C'est le même accompagnement, au même tarif de 80 €. Choisis simplement ce qui est le plus pratique pour toi.",
+      "Aucune sur le fond. C'est le même accompagnement, au même tarif. En ligne, on se voit en visio. Au cabinet, tu as le choix entre l'avenue Louise, à Bruxelles, et Anderlecht.",
+  },
+  {
+    question: "C'est quoi, l'appel découverte ?",
+    reponse:
+      "15 minutes offertes, en visio, pour faire connaissance, parler de ta demande et voir si l'accompagnement te correspond. Ce n'est pas une consultation.",
   },
   {
     question: "Le profilage alimentaire, c'est un régime ?",
@@ -25,7 +30,7 @@ const faq = [
   {
     question: "Comment prendre rendez-vous ?",
     reponse:
-      "Directement sur cette page, dans l'agenda Calendly. Tu choisis ton créneau, au cabinet ou en ligne, et c'est réservé.",
+      "Directement sur cette page. Tu choisis ton rendez-vous et le lieu, puis ton créneau dans l'agenda, et c'est réservé.",
   },
 ];
 
@@ -40,14 +45,12 @@ export function Infos() {
           <h2 className="h2">Où, comment, combien.</h2>
 
           <dl className="carte">
-            <div>
-              <dt>Consultation au cabinet</dt>
-              <dd>{site.consultation.price}</dd>
-            </div>
-            <div>
-              <dt>Consultation en ligne</dt>
-              <dd>{site.consultation.price}</dd>
-            </div>
+            {prestations.map((p) => (
+              <div key={p.id}>
+                <dt>{p.titre}</dt>
+                <dd>{p.prix}</dd>
+              </div>
+            ))}
             <div>
               <dt>Ebook « Épuisement chronique »</dt>
               <dd>{site.ebook.price}</dd>
@@ -59,17 +62,20 @@ export function Infos() {
           </dl>
 
           <dl className="fiche">
-            <div>
-              <dt>Cabinet</dt>
-              <dd>
-                {site.address}
-                <br />
-                Bruxelles, Belgique
-              </dd>
-            </div>
+            {site.cabinets.map((cabinet) => (
+              <div key={cabinet.nom}>
+                <dt>{cabinet.nom}</dt>
+                <dd>
+                  {cabinet.adresse}
+                  <br />
+                  {cabinet.codePostal} {cabinet.ville}
+                  <span className="infos__jours">{cabinet.jours}</span>
+                </dd>
+              </div>
+            ))}
             <div>
               <dt>En ligne</dt>
-              <dd>Où que tu sois, y compris depuis le Maroc</dd>
+              <dd>En visio, où que tu sois, y compris depuis le Maroc</dd>
             </div>
             <div>
               <dt>Email</dt>

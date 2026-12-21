@@ -38,14 +38,7 @@ export function readUtmQuery(): string {
 
 export const serverUtmQuery = () => DEFAULT_QUERY;
 
-/** Ajoute les paramètres de suivi (et d'éventuels extras) à une URL Calendly. */
-export function withQuery(
-  baseUrl: string,
-  utmQuery: string,
-  extra: Record<string, string> = {},
-): string {
-  const params = new URLSearchParams(utmQuery);
-  for (const [key, value] of Object.entries(extra)) params.set(key, value);
-  const separator = baseUrl.includes("?") ? "&" : "?";
-  return `${baseUrl}${separator}${params.toString()}`;
+/** Les paramètres de suivi sous forme d'objet, pour la configuration de l'agenda Cal.com. */
+export function utmParams(utmQuery: string): Record<string, string> {
+  return Object.fromEntries(new URLSearchParams(utmQuery));
 }

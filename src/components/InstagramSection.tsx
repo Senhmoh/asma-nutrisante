@@ -2,9 +2,8 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { site } from "@/lib/site";
 import { Apparition } from "./commun";
-import { Rameau } from "./illustrations";
 
-type Sujet = { titre: string; visuel: ReactNode; dessin?: boolean };
+type Sujet = { titre: string; visuel: ReactNode };
 
 const sujets: Sujet[] = [
   {
@@ -19,9 +18,15 @@ const sujets: Sujet[] = [
     ),
   },
   {
-    titre: "[POST_INSTAGRAM_4]",
-    visuel: <Rameau />,
-    dessin: true,
+    titre: "Le lait cru",
+    visuel: (
+      <Image
+        src="/images/lait-cru.webp"
+        alt="Lait versé d'une bouteille en verre dans un verre, sur une table en bois"
+        fill
+        sizes="(min-width: 1024px) 280px, 50vw"
+      />
+    ),
   },
   {
     titre: "Le profilage alimentaire",
@@ -77,11 +82,7 @@ export function InstagramSection() {
                 rel="noopener noreferrer"
                 className="sujet"
               >
-                <div
-                  className={`cadre sujet__image${sujet.dessin ? " sujet__image--dessin" : ""}`}
-                >
-                  {sujet.visuel}
-                </div>
+                <div className="cadre sujet__image">{sujet.visuel}</div>
                 <p className="titre sujet__titre">{sujet.titre}</p>
                 <p className="sujet__suite">À retrouver sur Instagram</p>
               </a>

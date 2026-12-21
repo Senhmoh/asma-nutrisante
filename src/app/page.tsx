@@ -22,15 +22,16 @@ const jsonLd = {
   url: site.url,
   image: `${site.url}/images/partage.jpg`,
   logo: `${site.url}/logo-carre.png`,
-  priceRange: site.consultation.price,
+  priceRange: `${site.consultation.price} à ${site.oncologie.price}`,
   ...(isPlaceholder(site.email) ? {} : { email: site.email }),
   telephone: site.phoneE164,
-  address: {
+  address: site.cabinets.map((cabinet) => ({
     "@type": "PostalAddress",
-    ...(isPlaceholder(site.address) ? {} : { streetAddress: site.address }),
-    addressLocality: "Bruxelles",
+    streetAddress: cabinet.rue,
+    postalCode: cabinet.codePostal,
+    addressLocality: cabinet.ville,
     addressCountry: "BE",
-  },
+  })),
   areaServed: [
     { "@type": "City", name: "Bruxelles" },
     { "@type": "Country", name: "Belgique" },
@@ -43,13 +44,16 @@ const jsonLd = {
   },
   knowsAbout: ["Nutrithérapie", "Profilage alimentaire"],
   sameAs: [site.instagramUrl],
-  makesOffer: {
+  makesOffer: [
+    { name: "Appel découverte", price: 0 },
+    { name: "Consultation de nutrithérapie", price: site.consultation.priceValue },
+    { name: "Consultation d'oncologie fonctionnelle", price: site.oncologie.priceValue },
+  ].map((offre) => ({
     "@type": "Offer",
-    name: "Consultation de nutrithérapie",
-    price: site.consultation.priceValue,
+    ...offre,
     priceCurrency: "EUR",
     availability: "https://schema.org/InStock",
-  },
+  })),
 };
 
 export default function Home() {

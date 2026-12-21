@@ -50,13 +50,8 @@ quelles et les liens correspondants restent inactifs.
 
 | Emplacement | Rôle |
 |---|---|
-| `[CALENDLY_URL]` | Agenda intégré dans la section « Prendre rendez-vous » |
 | `[SYSTEMEIO_CHECKOUT_URL]` | Bouton d'achat de l'ebook |
 | `[SYSTEMEIO_GUIDE_URL]` | Bouton du guide gratuit |
-| `[GOOGLE_PROFILE_URL]` | Lien « Voir tous les avis sur Google » |
-| `[AVIS_1]`, `[AVIS_2]`, `[AVIS_3]` | Trois avis Google réels, avec prénom et initiale |
-| `[ADRESSE_CABINET]` | Infos pratiques |
-| `[POST_INSTAGRAM_4]` | Titre de la quatrième vignette Instagram (`src/components/InstagramSection.tsx`) |
 | `legal.*` | Mentions légales (nom, adresse, BCE, hébergeur) |
 | `portraitSrc` | Photo d'Asma, par exemple `/images/asma.webp` |
 
@@ -78,11 +73,27 @@ utilisent Fraunces.
 - `public/logo-carre.png`, `src/app/icon.png`, `src/app/apple-icon.png` :
   déclinaisons pour le partage et l'icône du site.
 
+## Prise de rendez-vous (Cal.com)
+
+Les agendas viennent de Cal.com (paquet `@calcom/embed-react`). La section
+« Prendre rendez-vous » propose d'abord le type de rendez-vous, puis le lieu,
+et n'affiche que l'agenda correspondant. Rien n'est chargé depuis Cal.com avant
+ce choix.
+
+Tout se règle dans `src/lib/site.ts` :
+
+- `calUsername` : le compte Cal.com (`asmanutrisante`) ;
+- `prestations` : les types de rendez-vous, leur prix et le slug de l'agenda
+  Cal.com pour chaque lieu (`cal.com/asmanutrisante/<slug>`) ;
+- `lieux` et `cabinets` : les lieux de consultation, adresses et jours.
+
+Un nouvel agenda Cal.com s'ajoute en ajoutant son slug dans `prestations`.
+
 ## Suivi des sources
 
 Les paramètres `utm_source`, `utm_medium` et `utm_campaign` de l'URL du site
-sont transmis à Calendly (`src/lib/utm.ts`). Sans paramètre, la valeur envoyée
-est `utm_source=site`.
+sont transmis à l'agenda Cal.com (`src/lib/utm.ts`). Sans paramètre, la valeur
+envoyée est `utm_source=site`.
 
 ## Crédits
 

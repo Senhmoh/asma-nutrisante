@@ -87,13 +87,19 @@ export default function MentionsLegales() {
             est {legal.name}.
           </p>
 
-          <h3>Prise de rendez-vous avec Calendly</h3>
+          <h3>Prise de rendez-vous avec Cal.com</h3>
           <p>
-            L&apos;agenda de réservation est fourni par Calendly. Les
+            L&apos;agenda de réservation est fourni par Cal.com. Il ne se
+            charge que lorsque tu choisis un rendez-vous sur le site. Les
             informations que tu y saisis (nom, adresse email, créneau choisi et
-            éventuelles précisions) sont traitées par Calendly pour organiser
-            la consultation. L&apos;origine de ta visite (paramètres de suivi « utm ») est transmise à Calendly afin de savoir par quel canal les
-            rendez-vous arrivent.
+            éventuelles précisions) sont traitées par Cal.com pour organiser
+            le rendez-vous. L&apos;origine de ta visite (paramètres de suivi
+            « utm ») est transmise à Cal.com afin de savoir par quel canal
+            les rendez-vous arrivent.
+          </p>
+          <p>
+            Les rendez-vous en ligne ont lieu en visio sur Google Meet. Le lien
+            est envoyé dans l&apos;email de confirmation.
           </p>
 
           <h3>Ebook et guide gratuit avec systeme.io</h3>
@@ -118,7 +124,7 @@ export default function MentionsLegales() {
           </p>
           <p className="note">
             À compléter avec [DUREE_DE_CONSERVATION_DES_DONNEES] et
-            [LIENS_VERS_LES_POLITIQUES_DE_CONFIDENTIALITE_CALENDLY_ET_SYSTEME_IO].
+            [LIENS_VERS_LES_POLITIQUES_DE_CONFIDENTIALITE_CAL_COM_ET_SYSTEME_IO].
           </p>
         </section>
 

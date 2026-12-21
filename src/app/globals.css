@@ -945,26 +945,128 @@ a:hover > .fleche,
   margin-top: clamp(3rem, 6vw, 5rem);
 }
 
-.tarif__libelle {
-  font-weight: 600;
-  color: rgb(231 237 222 / 0.82);
+/* Choix du rendez-vous : des lignes entre filets, le point corail marque le choix. */
+.choix__groupe {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
-.tarif__prix {
-  margin-top: 0.4rem;
-  font-size: clamp(4.5rem, 9vw, 7rem);
-  line-height: 0.95;
+
+.choix__question {
+  margin-bottom: 0.9rem;
+  padding: 0;
+  font-weight: 600;
   color: var(--moutarde);
 }
 
-.tarif ul {
-  margin-top: 1.75rem;
+.choix__options {
   border-top: 1px solid var(--trait-clair);
 }
 
-.tarif li {
-  padding-block: 0.8rem;
+.choix__options > li {
   border-bottom: 1px solid var(--trait-clair);
+}
+
+.choix__option,
+.choix__lieu {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: start;
+  cursor: pointer;
+}
+
+.choix__option {
+  padding-block: 0.95rem;
+}
+
+/* Choix du lieu, ouvert sous le rendez-vous sélectionné, en retrait. */
+.choix__lieux {
+  min-width: 0;
+  margin: -0.2rem 0 1.1rem 1.9rem;
+  padding: 0.2rem 0 0 1rem;
+  border: 0;
+  border-left: 2px solid var(--corail);
+  /* Marge gardée sous le bloc quand la page défile pour le montrer en entier. */
+  scroll-margin-bottom: 2rem;
+  animation: choix-lieux 0.35s ease-out;
+}
+
+.choix__sous-question {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.4rem;
+  padding: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--corail);
+}
+
+.choix__lieu {
+  clear: both;
+  padding-block: 0.55rem;
+}
+
+@keyframes choix-lieux {
+  from {
+    opacity: 0;
+    transform: translateY(-0.4rem);
+  }
+}
+
+.choix__option input,
+.choix__lieu input {
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  margin: 0.3rem 0 0;
+  border: 1.5px solid rgb(231 237 222 / 0.6);
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.choix__option:hover input:not(:checked),
+.choix__lieu:hover input:not(:checked) {
+  border-color: var(--blanc);
+}
+
+.choix__option input:checked,
+.choix__lieu input:checked {
+  border-color: var(--corail);
+  background: var(--corail);
+}
+
+.choix__titre {
+  display: block;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--blanc);
+}
+
+.choix__detail {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: rgb(231 237 222 / 0.72);
+}
+
+.choix__prix {
+  font-size: 1.5rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: var(--moutarde);
+}
+
+.choix__note {
+  margin-top: 1.75rem;
+  font-size: 0.9rem;
+  color: rgb(231 237 222 / 0.7);
 }
 
 .agenda {
@@ -976,6 +1078,8 @@ a:hover > .fleche,
 
 .agenda__cadre {
   overflow: hidden;
+  /* Hauteur réservée dès le choix : sans elle, l'agenda grandit après coup et le navigateur fait défiler la page. */
+  min-height: 650px;
   border-radius: calc(2.75rem - 0.6rem) 0.25rem;
 }
 
@@ -1008,15 +1112,6 @@ a:hover > .fleche,
   color: rgb(68 32 61 / 0.78);
 }
 
-.agenda__url {
-  max-width: 100%;
-  padding: 0.6rem 0.9rem;
-  background: var(--sauge);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.78rem;
-  overflow-wrap: anywhere;
-}
-
 .agenda__secours {
   margin-top: 0.9rem;
   text-align: center;
@@ -1036,11 +1131,6 @@ a:hover > .fleche,
     grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
     gap: clamp(3rem, 5vw, 5rem);
     align-items: start;
-  }
-
-  .tarif {
-    position: sticky;
-    top: calc(var(--hauteur-entete) + 2rem);
   }
 }
 
@@ -1341,23 +1431,6 @@ a:hover > .fleche,
   transform: scale(1.05);
 }
 
-.sujet__image--dessin {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--corail);
-  color: var(--prune);
-}
-
-.sujet__image--dessin svg {
-  width: 34%;
-  transition: rotate 0.6s ease;
-}
-
-.sujet:hover .sujet__image--dessin svg {
-  rotate: -8deg;
-}
-
 .sujet__titre {
   margin-top: 0.9rem;
   overflow-wrap: anywhere;
@@ -1435,6 +1508,14 @@ a:hover > .fleche,
 
 .infos__grille .fiche dd {
   overflow-wrap: anywhere;
+}
+
+.infos__jours {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: rgb(68 32 61 / 0.72);
 }
 
 /* Colonne des libellés resserrée sur mobile, pour que l'adresse email tienne sur une ligne. */
@@ -1688,7 +1769,8 @@ a:hover > .fleche,
   gap: 0.15rem;
 }
 
-.legal .fiche dd {
+.legal .fiche dd,
+.legal .note {
   overflow-wrap: anywhere;
 }
 
@@ -1745,5 +1827,9 @@ a:hover > .fleche,
   .livre__couverture,
   .sujet__image img {
     transition: none;
+  }
+
+  .choix__lieux {
+    animation: none;
   }
 }

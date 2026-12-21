@@ -13,6 +13,7 @@ export function FinalCta() {
         <h2>On fait le point sur ton assiette&nbsp;?</h2>
         <p className="chapo">
           Au cabinet à Bruxelles ou en ligne, {site.consultation.price} la consultation.
+          Tu hésites ? Commence par un appel découverte offert de 15 minutes.
         </p>
         <div className="final__actions">
           <Bouton href="/#rendez-vous" couleur="creme">

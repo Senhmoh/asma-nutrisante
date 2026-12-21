@@ -1,11 +1,10 @@
-import { site } from "@/lib/site";
-import { CalendlyEmbed } from "./CalendlyEmbed";
+import { ChoixRendezVous } from "./ChoixRendezVous";
 import { Apparition } from "./commun";
 
 const etapes = [
   {
     titre: "Tu réserves ton créneau",
-    texte: "Au cabinet à Bruxelles ou en ligne, directement dans l'agenda ci-dessous.",
+    texte: "Choisis ton rendez-vous et le lieu, puis ton créneau dans l'agenda ci-dessous.",
   },
   {
     titre: "On fait le point ensemble",
@@ -36,21 +35,7 @@ export function RendezVous() {
           ))}
         </ol>
 
-        <div className="rdv__bas">
-          <Apparition className="tarif">
-            <p className="tarif__libelle">Consultation de nutrithérapie</p>
-            <p className="titre tarif__prix">{site.consultation.price}</p>
-            <ul>
-              <li>Au cabinet, à Bruxelles</li>
-              <li>En ligne, y compris depuis le Maroc</li>
-              <li>Même tarif dans les deux cas</li>
-            </ul>
-          </Apparition>
-
-          <Apparition className="agenda" delai={100}>
-            <CalendlyEmbed />
-          </Apparition>
-        </div>
+        <ChoixRendezVous />
       </div>
     </section>
   );
