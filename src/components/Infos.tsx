@@ -1,5 +1,4 @@
 import { isPlaceholder, prestations, site } from "@/lib/site";
-import { Apparition } from "./commun";
 
 const faq = [
   {
@@ -40,9 +39,8 @@ export function Infos() {
   return (
     <section id="infos" className="section fond-blanc">
       <div className="page infos__grille">
-        <Apparition>
-          <p className="repere">Infos pratiques</p>
-          <h2 className="h2">Où, comment, combien.</h2>
+        <div>
+          <h2 className="h2">Infos pratiques</h2>
 
           <dl className="carte">
             {prestations.map((p) => (
@@ -115,11 +113,10 @@ export function Infos() {
               </dd>
             </div>
           </dl>
-        </Apparition>
+        </div>
 
-        <Apparition delai={100}>
-          <p className="repere">Questions fréquentes</p>
-          <h2 className="h2">Avant de réserver.</h2>
+        <div>
+          <h2 className="h2">Questions fréquentes</h2>
 
           <div className="faq">
             {faq.map((item) => (
@@ -129,7 +126,7 @@ export function Infos() {
               </details>
             ))}
           </div>
-        </Apparition>
+        </div>
       </div>
     </section>
   );

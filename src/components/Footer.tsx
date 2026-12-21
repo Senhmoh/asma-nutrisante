@@ -8,7 +8,7 @@ import { TroisPoints } from "./illustrations";
 export function FinalCta() {
   return (
     <section className="section final">
-      <div className="page" data-reveal="">
+      <div className="page">
         <TroisPoints />
         <h2>On fait le point sur ton assiette&nbsp;?</h2>
         <p className="chapo">

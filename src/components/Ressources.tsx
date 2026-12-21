@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { isPlaceholder, linkOr, site } from "@/lib/site";
-import { Apparition, Bouton } from "./commun";
+import { Bouton } from "./commun";
 
 /* Les deux couvertures sont des aperçus composés en CSS, à remplacer par les vraies. */
 
@@ -11,14 +11,13 @@ export function Ressources() {
   return (
     <section id="ressources" className="section">
       <div className="page">
-        <Apparition>
-          <p className="repere">À lire</p>
-          <h2 className="h2">Pour commencer dès aujourd&apos;hui, depuis ta cuisine.</h2>
-        </Apparition>
+        <div>
+          <h2 className="h2">Un ebook et un guide gratuit</h2>
+        </div>
 
         <div className="ouvrages">
           {/* Ebook payant */}
-          <article className="ouvrage" data-reveal="">
+          <article className="ouvrage">
             <div className="livre livre--ebook">
               <div className="livre__couverture">
                 <p className="livre__marque" aria-hidden="true">
@@ -63,7 +62,7 @@ export function Ressources() {
           </article>
 
           {/* Guide gratuit */}
-          <article id="guide-gratuit" className="ouvrage" data-reveal="">
+          <article id="guide-gratuit" className="ouvrage">
             <div className="livre livre--guide">
               <div className="livre__couverture">
                 <p className="livre__marque" aria-hidden="true">

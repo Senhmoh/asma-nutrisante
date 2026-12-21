@@ -1,7 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { site } from "@/lib/site";
-import { Apparition } from "./commun";
 
 type Sujet = { titre: string; visuel: ReactNode };
 
@@ -56,26 +55,22 @@ export function InstagramSection() {
   return (
     <section className="section">
       <div className="page">
-        <Apparition className="insta__tete">
+        <div className="insta__tete">
           <div>
-            <p className="repere">Sur Instagram</p>
-            <h2 className="h2">L&apos;alimentation du quotidien, expliquée simplement.</h2>
+            <h2 className="h2">Sur Instagram</h2>
             <p className="chapo">
-              Sur @{site.instagramHandle}, je partage avec {site.instagramFollowers}{" "}
-              des gestes simples et les explications qui vont avec.
+              Je partage des gestes de cuisine simples et les explications qui
+              vont avec, pour {site.instagramFollowers}.
             </p>
           </div>
           <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" className="lien">
-            Suivre @{site.instagramHandle}{" "}
-            <span className="fleche" aria-hidden="true">
-              →
-            </span>
+            Suivre @{site.instagramHandle}
           </a>
-        </Apparition>
+        </div>
 
         <ul className="sujets">
-          {sujets.map((sujet, index) => (
-            <li key={sujet.titre} data-reveal="" style={{ transitionDelay: `${index * 80}ms` }}>
+          {sujets.map((sujet) => (
+            <li key={sujet.titre}>
               <a
                 href={site.instagramUrl}
                 target="_blank"
@@ -84,7 +79,6 @@ export function InstagramSection() {
               >
                 <div className="cadre sujet__image">{sujet.visuel}</div>
                 <p className="titre sujet__titre">{sujet.titre}</p>
-                <p className="sujet__suite">À retrouver sur Instagram</p>
               </a>
             </li>
           ))}

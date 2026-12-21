@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { site } from "@/lib/site";
 
 /**
  * Barre de réservation fixée en bas de l'écran sur mobile.
@@ -34,7 +33,7 @@ export function StickyCta() {
   return (
     <div className="rdv-fixe" aria-hidden={!visible}>
       <Link href="/#rendez-vous" tabIndex={visible ? 0 : -1} className="bouton bouton--corail">
-        Prendre rendez-vous · {site.consultation.price}
+        Prendre rendez-vous
       </Link>
     </div>
   );

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { type LieuId, lieux, prestations, site } from "@/lib/site";
 import { AgendaCal } from "./AgendaCal";
-import { Apparition } from "./commun";
 
 /**
  * Choix du rendez-vous puis du lieu, et agenda Cal.com correspondant.
@@ -39,7 +38,7 @@ export function ChoixRendezVous() {
 
   return (
     <div className="rdv__bas">
-      <Apparition className="choix">
+      <div className="choix">
         <fieldset className="choix__groupe">
           <legend className="choix__question">Ton rendez-vous</legend>
           <ul className="choix__options">
@@ -90,9 +89,9 @@ export function ChoixRendezVous() {
           Annulation ou report possible jusqu&apos;à 24&nbsp;h avant le
           rendez-vous. Au cabinet, la consultation se règle sur place.
         </p>
-      </Apparition>
+      </div>
 
-      <Apparition className="agenda" delai={100}>
+      <div className="agenda">
         <div ref={agendaRef}>
           {slug ? (
             <>
@@ -124,7 +123,7 @@ export function ChoixRendezVous() {
             </div>
           )}
         </div>
-      </Apparition>
+      </div>
     </div>
   );
 }

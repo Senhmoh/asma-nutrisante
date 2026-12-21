@@ -3,7 +3,7 @@ import { Avis } from "@/components/Avis";
 import { Domaines } from "@/components/Domaines";
 import { FinalCta, Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { Hero, Manifeste } from "@/components/Hero";
+import { Hero } from "@/components/Hero";
 import { Infos } from "@/components/Infos";
 import { InstagramSection } from "@/components/InstagramSection";
 import { Profilage } from "@/components/Profilage";
@@ -68,7 +68,6 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <Manifeste />
         <About />
         <Formations />
         <Profilage />

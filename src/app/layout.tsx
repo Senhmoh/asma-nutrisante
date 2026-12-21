@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Fraunces } from "next/font/google";
-import { RevealObserver } from "@/components/RevealObserver";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -56,11 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${fraunces.variable} ${figtree.variable}`}
     >
       <body>
-        <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
         {children}
-        <RevealObserver />
       </body>
     </html>
   );

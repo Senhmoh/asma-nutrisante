@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { site } from "@/lib/site";
-import { Apparition } from "./commun";
 import { Rameau } from "./illustrations";
 
 const formations = [
@@ -17,7 +16,7 @@ export function About() {
   return (
     <section id="approche" className="section fond-blanc">
       <div className="page apropos__grille">
-        <Apparition className="apropos__portrait">
+        <div className="apropos__portrait">
           <figure>
             <div className="apropos__rond">
               <div className="cadre apropos__cadre">
@@ -42,18 +41,15 @@ export function About() {
               <span className="apropos__role">Nutrithérapeute</span>
             </figcaption>
           </figure>
-        </Apparition>
+        </div>
 
-        <Apparition className="apropos__texte" delai={100}>
-          <p className="repere">Qui je suis</p>
-          <h2 className="h2">La science du corps, traduite en gestes de cuisine.</h2>
+        <div className="apropos__texte">
+          <h2 className="h2">Biochimiste devenue nutrithérapeute</h2>
           <p className="chapo">
             Biochimiste de formation, j&apos;ai passé plus de dix ans en
             recherche et développement dans l&apos;industrie biopharmaceutique.
-            J&apos;y ai appris la rigueur scientifique et l&apos;exigence de la
-            preuve. Aujourd&apos;hui nutrithérapeute, je traduis cette science
-            en choses très concrètes : quoi mettre dans ton assiette, comment
-            le préparer, et pourquoi ça compte.
+            Aujourd&apos;hui nutrithérapeute, je t&apos;explique quoi mettre
+            dans ton assiette, comment le préparer et à quoi ça sert.
           </p>
           <p>
             Je me suis spécialisée dans{" "}
@@ -61,24 +57,23 @@ export function About() {
               le microbiote, l&apos;alimentation fonctionnelle et le profilage
               alimentaire selon la méthode de Taty Lauwers
             </strong>
-            . L&apos;idée de départ est simple. Il n&apos;existe pas une bonne
-            façon de manger valable pour tout le monde. Il y a la tienne, et on
-            la cherche ensemble.
+            . Il n&apos;existe pas une façon de manger valable pour tout le
+            monde : on cherche ensemble celle qui te convient.
           </p>
           <p>
             Je travaille en collaboration avec un médecin fonctionnel. Quand
-            c&apos;est utile, il peut prescrire un bilan sanguin approfondi, et
-            on croise nos regards, chacun dans son rôle : le médecin pose le
-            diagnostic, je m&apos;occupe de l&apos;assiette.
+            c&apos;est utile, il peut prescrire un bilan sanguin approfondi.
+            Le médecin pose le diagnostic, je m&apos;occupe de
+            l&apos;assiette.
           </p>
           <p>
             Je te reçois au cabinet à Bruxelles ou en ligne. Une partie des
             personnes que j&apos;accompagne vit au Maroc et me consulte à
             distance.
           </p>
-        </Apparition>
+        </div>
 
-        <Apparition className="apropos__fiche" delai={150}>
+        <div className="apropos__fiche">
           <dl className="fiche">
             <div>
               <dt>Formation</dt>
@@ -96,7 +91,7 @@ export function About() {
               <dd>Au cabinet à Bruxelles, et en ligne</dd>
             </div>
           </dl>
-        </Apparition>
+        </div>
       </div>
     </section>
   );
@@ -107,11 +102,11 @@ export function Formations() {
   return (
     <section className="section fond-blanc formations">
       <div className="page formations__grille">
-        <Apparition>
+        <div>
           <h2 className="formations__titre">Mes formations</h2>
-        </Apparition>
+        </div>
 
-        <Apparition delai={100}>
+        <div>
           <dl className="fiche">
             {formations.map((formation) => (
               <div key={formation.intitule}>
@@ -125,7 +120,7 @@ export function Formations() {
             Dr Hertoghe), cuisine anti-inflammatoire en Crète, congrès
             internationaux de micronutrition à Casablanca.
           </p>
-        </Apparition>
+        </div>
       </div>
     </section>
   );

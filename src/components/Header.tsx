@@ -74,7 +74,7 @@ export function Header() {
             ))}
           </ul>
           <Link href="/#rendez-vous" className="bouton bouton--corail" onClick={close}>
-            Prendre rendez-vous · {site.consultation.price}
+            Prendre rendez-vous
           </Link>
         </nav>
       </div>

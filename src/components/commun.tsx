@@ -9,7 +9,7 @@ type BoutonProps = {
   className?: string;
 };
 
-/** Bouton-lien, suivi d'une flèche. Les liens externes s'ouvrent dans un nouvel onglet. */
+/** Bouton-lien. Les liens externes s'ouvrent dans un nouvel onglet. */
 export function Bouton({
   href,
   children,
@@ -21,9 +21,6 @@ export function Bouton({
   const contenu = (
     <>
       {children}
-      <span className="fleche" aria-hidden="true">
-        →
-      </span>
     </>
   );
 
@@ -38,21 +35,6 @@ export function Bouton({
     <Link href={href} className={classes}>
       {contenu}
     </Link>
-  );
-}
-
-type ApparitionProps = {
-  children: ReactNode;
-  delai?: number;
-  className?: string;
-};
-
-/** Enveloppe un bloc pour qu'il apparaisse en douceur au défilement. */
-export function Apparition({ children, delai = 0, className }: ApparitionProps) {
-  return (
-    <div data-reveal="" className={className} style={{ "--d": `${delai}ms` } as CSSProperties}>
-      {children}
-    </div>
   );
 }
 

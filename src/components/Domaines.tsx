@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import { Apparition } from "./commun";
 
 type Domaine = {
   phrase: string;
@@ -59,22 +58,20 @@ export function Domaines() {
   return (
     <section id="accompagnements" className="section fond-blanc">
       <div className="page">
-        <Apparition className="domaines__tete">
-          <p className="repere">Mes accompagnements</p>
-          <h2 className="h2">Tu te reconnais peut-être ici.</h2>
+        <div className="domaines__tete">
+          <h2 className="h2">Pourquoi on vient me voir</h2>
           <p className="chapo">
-            Voici les domaines dans lesquels je t&apos;accompagne. Chaque
-            consultation part de ta situation à toi, pas d&apos;un protocole
-            identique pour tout le monde.
+            Les six sujets sur lesquels je travaille le plus souvent. Chaque
+            consultation part de ta situation à toi.
           </p>
-        </Apparition>
+        </div>
 
         <ul className="domaines">
           {domaines.map((domaine) => (
             <li
               key={domaine.titre}
               className="domaine"
-              data-reveal=""
+             
               style={{ "--accent": domaine.accent } as CSSProperties}
             >
               <p className="titre domaine__phrase">{domaine.phrase}</p>

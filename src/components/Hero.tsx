@@ -2,27 +2,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { Bouton, retard } from "./commun";
-import { Rameau, TroisPoints } from "./illustrations";
+import { TroisPoints } from "./illustrations";
 
 export function Hero() {
   return (
     <section className="hero">
       <div className="page hero__grille">
         <div className="hero__texte">
-          <p className="hero__lieu entree" style={retard(0)}>
-            <TroisPoints />
-            Nutrithérapie à Bruxelles et en ligne
-          </p>
-
-          <h1 className="entree" style={retard(80)}>
-            Et si ton assiette te <em>ressemblait</em> enfin&nbsp;?
+          <h1 className="entree" style={retard(0)}>
+            Nutrithérapeute à Bruxelles et en ligne
           </h1>
 
           <p className="hero__intro chapo entree" style={retard(160)}>
-            Je suis Asma, nutrithérapeute et biochimiste de formation. Je
-            t&apos;aide à comprendre ce dont ton corps a besoin et à le mettre
-            dans ton assiette, simplement, sans jargon et sans régime tout
-            fait.
+            Je suis Asma, biochimiste de formation. Je t&apos;aide à
+            comprendre ce dont ton corps a besoin et à le mettre dans ton
+            assiette, sans régime tout fait.
           </p>
 
           <div className="hero__actions entree" style={retard(240)}>
@@ -44,8 +38,10 @@ export function Hero() {
               <dd>Où que tu sois</dd>
             </div>
             <div>
-              <dt>La consultation</dt>
-              <dd>{site.consultation.price}</dd>
+              <dt>Appel découverte</dt>
+              <dd>
+                <Link href="/#rendez-vous">{site.decouverte.duree} offertes</Link>
+              </dd>
             </div>
             <div>
               <dt>{site.google.count} avis Google</dt>
@@ -70,25 +66,6 @@ export function Hero() {
             />
           </div>
         </div>
-      </div>
-    </section>
-  );
-}
-
-/** Une phrase en grand, comme une profession de foi. */
-export function Manifeste() {
-  return (
-    <section className="section manifeste">
-      <div className="page manifeste__grille" data-reveal="">
-        <Rameau />
-        <p className="titre">
-          Tremper ses légumineuses, bien choisir ses huiles, composer son
-          assiette.{" "}
-          <span>
-            Bien manger se joue dans les gestes de tous les jours, et ça
-            s&apos;apprend.
-          </span>
-        </p>
       </div>
     </section>
   );

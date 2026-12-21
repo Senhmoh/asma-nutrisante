@@ -1,5 +1,4 @@
 import { ChoixRendezVous } from "./ChoixRendezVous";
-import { Apparition } from "./commun";
 
 const etapes = [
   {
@@ -20,14 +19,13 @@ export function RendezVous() {
   return (
     <section id="rendez-vous" className="section rdv">
       <div className="page">
-        <Apparition>
-          <p className="repere">Prendre rendez-vous</p>
-          <h2 className="h2">Une consultation, et on y voit déjà plus clair.</h2>
-        </Apparition>
+        <div>
+          <h2 className="h2">Prendre rendez-vous</h2>
+        </div>
 
         <ol className="etapes">
           {etapes.map((etape, index) => (
-            <li key={etape.titre} data-reveal="" style={{ transitionDelay: `${index * 90}ms` }}>
+            <li key={etape.titre}>
               <p className="titre etapes__num">{index + 1}</p>
               <h3>{etape.titre}</h3>
               <p>{etape.texte}</p>
